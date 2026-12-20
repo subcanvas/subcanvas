@@ -14,7 +14,10 @@ import { createClient } from "@/lib/supabase/server"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
-  title: { absolute: "Subcanvas: turn a GitHub repo into a diagram you can click into" },
+  title: { absolute: "Subcanvas: turn a GitHub repo into a clickable diagram" },
+  description:
+    "Import a GitHub repo and get a diagram you can click into: a box for each main folder, its README inside. Any box can hold a whiteboard or notes. Open source.",
+  alternates: { canonical: "/" },
 }
 
 const INSIDE = [
@@ -79,8 +82,30 @@ export default async function Home() {
   // page cannot read.
   const selling = billingConfigured()
 
+  // What the page is, in a form a crawler can read without guessing.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Subcanvas",
+    url: "https://subcanvas.app/",
+    description:
+      "Turn a GitHub repository into a diagram you can click into: a box for each main folder, its README inside. Any box or arrow can hold its own whiteboard or a page of notes.",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Web",
+    license: "https://www.gnu.org/licenses/agpl-3.0.html",
+    codeRepository: SOURCE_URL,
+    offers: [
+      { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
+      ...(selling ? [{ "@type": "Offer", name: "Pro", price: "5", priceCurrency: "USD" }] : []),
+    ],
+  }
+
   return (
     <div className="flex flex-1 flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
         <Wordmark />
         <nav className="flex items-center gap-1 text-sm">
