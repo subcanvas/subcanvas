@@ -66,12 +66,16 @@ export function LoginForm({
   providers,
   linkError,
   showLegal,
+  signUpsOpen = true,
 }: {
   next: string
   providers: Provider[]
   linkError: boolean
   // Whether this server has terms to agree to (see lib/legal).
   showLegal: boolean
+  // Off while the server is closing (lib/shutdown): no way to make an
+  // account is offered.
+  signUpsOpen?: boolean
 }) {
   const router = useRouter()
   const [mode, setMode] = useState<Mode>("signin")
@@ -174,7 +178,7 @@ export function LoginForm({
   const withPassword = mode === "signin" || mode === "signup"
   // Only the buttons this server shows are named.
   const description =
-    mode === "signin" && providers.length
+    mode === "signin" && providers.length && signUpsOpen
       ? `New here? Continue with ${providers.map((provider) => PROVIDERS[provider].label).join(" or ")} and your account is made for you.`
       : copy.description
   const link = "rounded-sm text-cobalt underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
@@ -254,12 +258,14 @@ export function LoginForm({
         <div className="flex flex-col gap-1.5 text-sm text-graphite">
           {mode === "signin" && (
             <>
-              <p>
-                New to Subcanvas?{" "}
-                <button type="button" className={link} onClick={() => go("signup")}>
-                  Create an account
-                </button>
-              </p>
+              {signUpsOpen && (
+                <p>
+                  New to Subcanvas?{" "}
+                  <button type="button" className={link} onClick={() => go("signup")}>
+                    Create an account
+                  </button>
+                </p>
+              )}
               <p>
                 <button type="button" className={link} onClick={() => go("reset")}>
                   Forgot your password?

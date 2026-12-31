@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { HeroCanvas } from "@/components/landing/hero-canvas"
+import { ShutdownNotice } from "@/components/shutdown-notice"
 import { Wordmark } from "@/components/logo"
 import { buttonVariants } from "@/components/ui/button"
 import { billingConfigured } from "@/lib/billing/stripe"
@@ -81,6 +82,7 @@ export default async function Home() {
 
   return (
     <div className="flex flex-1 flex-col">
+      <ShutdownNotice />
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
         <Wordmark />
         <nav className="flex items-center gap-1 text-sm">

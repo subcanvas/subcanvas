@@ -1,6 +1,8 @@
 import { AuthShell } from "@/components/auth-shell"
+import { ShutdownNotice } from "@/components/shutdown-notice"
 import { requireUser } from "@/lib/auth"
 import { WORKSPACE_HOME } from "@/lib/home"
+import { shutdown } from "@/lib/shutdown"
 
 import { CreateOrgForm } from "./create-org-form"
 
@@ -27,8 +29,8 @@ export default async function NewWorkspacePage({ searchParams }: PageProps<"/onb
       : null
 
   return (
-    <AuthShell>
-      <CreateOrgForm back={back} email={user.email ?? ""} />
+    <AuthShell notice={<ShutdownNotice />}>
+      <CreateOrgForm back={back} email={user.email ?? ""} closing={shutdown()?.label ?? null} />
     </AuthShell>
   )
 }

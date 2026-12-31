@@ -2,6 +2,7 @@ import { cookies } from "next/headers"
 
 import { AppSidebar } from "@/components/app-sidebar"
 import { DesktopSidebar } from "@/components/desktop-sidebar"
+import { ShutdownNotice } from "@/components/shutdown-notice"
 import { MobileTree } from "@/components/tree/mobile-tree"
 import { SidebarSectionsProvider, type SidebarProject, type SidebarWorkspace } from "@/components/workspace-sections"
 import { SidebarProvider } from "@/components/ui/sidebar"
@@ -123,7 +124,10 @@ export async function AppShell({
           {contents}
         </DesktopSidebar>
       </SidebarSectionsProvider>
-      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <ShutdownNotice />
+        {children}
+      </div>
     </SidebarProvider>
   )
 }

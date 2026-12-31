@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation"
 
+import { shutdown } from "@/lib/shutdown"
 import { createClient } from "@/lib/supabase/server"
 
 export type CreateOrgState = { error: string } | null
@@ -14,6 +15,8 @@ export async function createOrg(
   const name = String(formData.get("name") ?? "").trim()
   const slug = String(formData.get("slug") ?? "").trim().toLowerCase()
 
+  const closing = shutdown()
+  if (closing) return { error: `Subcanvas is shutting down on ${closing.label}, so new workspaces can't be made.` }
   if (!name) return { error: "Enter a name for the workspace." }
 
   const supabase = await createClient()
